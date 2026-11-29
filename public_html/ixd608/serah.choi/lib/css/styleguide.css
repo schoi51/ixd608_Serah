@@ -184,3 +184,133 @@ a:hover {
 	box-shadow: none;
 	border: 1px solid var(--color-line);
 	margin-top
+	/* =========================================
+   HOLT Storefront & Admin Layout / Controls
+   ========================================= */
+
+.container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.card,
+.card.soft {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: 0;
+    padding: 2.25rem;
+    margin-top: 2rem;
+    margin-bottom: 2rem;
+}
+
+/* 클릭 버튼 (Nav / Action / Submit / Primary) */
+.nav-link,
+.holt-btn,
+.form-button,
+button.form-button,
+a.form-button,
+input[type="submit"].form-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 0;
+    padding: 0.85rem 1.5rem;
+    border: 1px solid var(--color-line);
+    background-color: var(--color-white);
+    color: var(--color-primary);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.nav-link:hover,
+.holt-btn:hover,
+.form-button:hover,
+button.form-button:hover,
+a.form-button:hover,
+input[type="submit"].form-button:hover {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+    text-decoration: none;
+}
+
+.holt-btn.primary,
+.form-button.primary,
+button.form-button.primary,
+input[type="submit"].form-button.primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+.holt-btn.primary:hover,
+.form-button.primary:hover,
+button.form-button.primary:hover,
+input[type="submit"].form-button.primary:hover {
+    background-color: var(--color-secondary);
+    border-color: var(--color-secondary);
+    color: var(--color-white);
+}
+
+.nav-link.disabled,
+.form-button:disabled {
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+/* 폼 라벨 및 입력 / 셀렉트 / 텍스트에어리어 */
+.form-label,
+.field-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+    margin-bottom: 0.6rem;
+}
+
+.form-control,
+.form-input,
+.field-input,
+select.form-control,
+textarea.form-input,
+textarea.field-input {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 14px;
+    color: var(--color-primary);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-line);
+    border-radius: 0;
+    padding: 0.85rem 1rem;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+}
+
+.form-control:focus,
+.form-input:focus,
+.field-input:focus,
+select.form-control:focus,
+textarea.form-input:focus,
+textarea.field-input:focus {
+    outline: none;
+    border-color: var(--color-secondary);
+}
+
+@media (max-width: 768px) {
+    .container {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .card,
+    .card.soft {
+        padding: 1.5rem;
+    }
+}

@@ -19,6 +19,16 @@ function makeConn() {
     return $conn;
 }
 
+function makePDOConn() {
+    global $host, $user, $pass, $database;
+    $dsn = "mysql:host={$host};dbname={$database};charset=utf8mb4";
+    $pdo = new PDO($dsn, $user, $pass, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_OBJ,
+    ]);
+    return $pdo;
+}
+
 function makeQuery($conn, $qry) {
     $result = $conn->query($qry);
     if($conn->errno) die($conn->error);
