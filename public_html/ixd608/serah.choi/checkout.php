@@ -49,39 +49,6 @@ $total_price = $subtotal_price + $tax_price;
     <meta charset="UTF-8">
     <title>Checkout</title>
     <?php include "parts/meta.php"; ?>
-    <style>
-        .checkout-layout {
-            display: flex;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-        .checkout-form {
-            flex: 2;
-            min-width: 300px;
-        }
-        .checkout-summary {
-            flex: 1;
-            min-width: 280px;
-        }
-        .form-group {
-            margin-bottom: 1.25rem;
-        }
-        .form-label {
-            display: block;
-            font-size: 13px;
-            color: var(--color-muted, #666);
-            font-weight: 500;
-            margin-bottom: 0.4rem;
-        }
-        .form-control {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #dcd6cd;
-            background: #fff;
-            font-size: 14px;
-            box-sizing: border-box;
-        }
-    </style>
 </head>
 <body>
 
@@ -160,7 +127,7 @@ $total_price = $subtotal_price + $tax_price;
                                 </div>
                                 <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 14px;">
                                     <span style="color: var(--color-muted);">Taxes (8.5%)</span>
-                                    <span style="font-family: var(--color-mono);">$<?php echo number_format($tax_price, 2); ?></span>
+                                    <span style="font-family: var(--font-mono);">$<?php echo number_format($tax_price, 2); ?></span>
                                 </div>
                                 <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: bold; border-top: 1px solid #dcd6cd; padding-top: 1rem;">
                                     <span>Total</span>

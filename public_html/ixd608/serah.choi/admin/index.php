@@ -8,7 +8,6 @@ $error = "";
 $action = $_GET['action'] ?? '';
 $id_param = $_GET['id'] ?? null;
 
-// CREATE / UPDATE 처리
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $name = trim($_POST['name'] ?? '');
     $price = (float)($_POST['price'] ?? 0);
@@ -68,7 +67,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-// DELETE 처리
 if ($action === 'delete' && $id_param !== null && $id_param !== 'new') {
     try {
         $stmt = $pdo->prepare("DELETE FROM products WHERE id = :id");
@@ -89,11 +87,9 @@ if ($status === 'created') {
     $message = "Product deleted.";
 }
 
-// 전체 상품 목록 조회
 $stmt_all = $pdo->query("SELECT * FROM products ORDER BY id ASC");
 $products = $stmt_all->fetchAll();
 
-// 단일 상품 조회
 $selected_product = null;
 if ($id_param !== null && $id_param !== 'new') {
     $stmt_one = $pdo->prepare("SELECT * FROM products WHERE id = :id");
@@ -112,245 +108,8 @@ $is_edit = ($selected_product !== false && $selected_product !== null);
     <title>Product Admin — HOLT</title>
     <link rel="stylesheet" href="../lib/css/styleguide.css">
     <link rel="stylesheet" href="../css/storetheme.css">
-    <style>
-        * {
-            box-sizing: border-box;
-            border-radius: 0;
-        }
-        body {
-            background: #faf9f6;
-            color: #111111;
-            line-height: 1.6;
-        }
-        .admin-wrap {
-            max-width: 1120px;
-            margin: 0 auto;
-            padding: 3.5rem 2rem 5rem 2rem;
-        }
-        .admin-topbar {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 1.25rem;
-            padding-bottom: 1.5rem;
-            margin-bottom: 2.5rem;
-            border-bottom: 1px solid #dcd6cd;
-        }
-        .admin-badge {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            letter-spacing: 0.14em;
-            text-transform: uppercase;
-            color: #666666;
-            margin-bottom: 0.4rem;
-        }
-        .admin-title {
-            margin: 0;
-            font-size: 28px;
-            font-weight: 500;
-            letter-spacing: -0.01em;
-        }
-
-        /* 버튼 스타일 (HOLT 미니멀 톤) */
-        .holt-btn {
-            display: inline-block;
-            text-decoration: none;
-            font-family: var(--font-mono);
-            font-size: 11px;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            padding: 0.75rem 1.35rem;
-            border: 1px solid #111111;
-            background: #ffffff;
-            color: #111111;
-            cursor: pointer;
-            transition: all 0.2s ease;
-        }
-        .holt-btn:hover {
-            background: #111111;
-            color: #ffffff;
-        }
-        .holt-btn.primary {
-            background: #111111;
-            color: #ffffff;
-            border-color: #111111;
-        }
-        .holt-btn.primary:hover {
-            background: var(--color-secondary, #ff6b00);
-            border-color: var(--color-secondary, #ff6b00);
-            color: #ffffff;
-        }
-        .holt-btn.sm {
-            padding: 0.55rem 1rem;
-            font-size: 10px;
-        }
-        .holt-btn.danger:hover {
-            background: var(--color-secondary, #ff6b00);
-            border-color: var(--color-secondary, #ff6b00);
-            color: #ffffff;
-        }
-
-        /* 목록 테이블 */
-        .admin-table {
-            width: 100%;
-            border-collapse: collapse;
-            background: #ffffff;
-            border: 1px solid #dcd6cd;
-        }
-        .admin-table th,
-        .admin-table td {
-            padding: 1.15rem 1.25rem;
-            text-align: left;
-            border-bottom: 1px solid #dcd6cd;
-            vertical-align: middle;
-            font-size: 14px;
-        }
-        .admin-table th {
-            font-family: var(--font-mono);
-            font-size: 11px;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            background: #f3f1ec;
-            color: #333333;
-        }
-        .admin-table tr:last-child td {
-            border-bottom: none;
-        }
-        .admin-thumb {
-            width: 60px;
-            height: 60px;
-            object-fit: cover;
-            border: 1px solid #dcd6cd;
-            display: block;
-            background: #f3f1ec;
-        }
-        .admin-actions {
-            display: flex;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        /* Edit / New 레이아웃 */
-        .editor-grid {
-            display: grid;
-            grid-template-columns: 340px 1fr;
-            gap: 2.5rem;
-            align-items: start;
-        }
-        .preview-card {
-            background: #ffffff;
-            border: 1px solid #dcd6cd;
-            padding: 1.75rem;
-        }
-        .preview-box {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            border: 1px solid #dcd6cd;
-            background: #f3f1ec;
-            overflow: hidden;
-            margin-bottom: 1.5rem;
-        }
-        .preview-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .preview-meta-row {
-            margin-top: 0.5rem;
-            font-family: var(--font-mono);
-            font-size: 12px;
-            color: #666666;
-        }
-
-        .editor-form {
-            background: #ffffff;
-            border: 1px solid #dcd6cd;
-            padding: 2.25rem;
-        }
-        .field-group {
-            margin-bottom: 1.75rem;
-        }
-        .field-label {
-            display: block;
-            font-family: var(--font-mono);
-            font-size: 11px;
-            letter-spacing: 0.12em;
-            text-transform: uppercase;
-            color: #333333;
-            margin-bottom: 0.65rem;
-        }
-        .field-input {
-            width: 100%;
-            padding: 0.85rem 1rem;
-            border: 1px solid #dcd6cd;
-            background: #faf9f6;
-            color: #111111;
-            font-size: 14px;
-            font-family: inherit;
-            transition: border-color 0.2s ease, background 0.2s ease;
-        }
-        .field-input:focus {
-            outline: none;
-            border-color: #111111;
-            background: #ffffff;
-        }
-        textarea.field-input {
-            min-height: 120px;
-            resize: vertical;
-            line-height: 1.65;
-        }
-        .form-footer-actions {
-            display: flex;
-            gap: 1rem;
-            align-items: center;
-            flex-wrap: wrap;
-            margin-top: 2.25rem;
-            padding-top: 1.75rem;
-            border-top: 1px solid #dcd6cd;
-        }
-
-        /* 알림 박스 */
-        .notice-ok {
-            border: 1px solid #111111;
-            background: #ffffff;
-            padding: 1rem 1.25rem;
-            margin-bottom: 2rem;
-            font-size: 14px;
-        }
-        .notice-err {
-            border: 1px solid var(--color-secondary, #ff6b00);
-            background: #fff5f2;
-            color: var(--color-secondary, #ff6b00);
-            padding: 1rem 1.25rem;
-            margin-bottom: 2rem;
-            font-size: 14px;
-        }
-
-        @media (max-width: 860px) {
-            .admin-wrap {
-                padding: 2.5rem 1.25rem 4rem 1.25rem;
-            }
-            .editor-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            .editor-form,
-            .preview-card {
-                padding: 1.5rem;
-            }
-            .admin-table th:nth-child(4),
-            .admin-table td:nth-child(4),
-            .admin-table th:nth-child(5),
-            .admin-table td:nth-child(5) {
-                display: none;
-            }
-        }
-    </style>
 </head>
-<body>
+<body class="admin-page">
 
     <header class="navbar">
         <div class="container display-flex flex-align-center">

@@ -39,103 +39,6 @@ $main_image = isset($all_images[0]) ? $all_images[0] : '';
     <meta charset="UTF-8">
     <title>Product Item - <?php echo htmlspecialchars($product->name); ?></title>
     <?php include "parts/meta.php"; ?>
-    <style>
-        .product-nav-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 3.5rem;
-            margin-top: 1.5rem;
-        }
-        .product-nav-bottom {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            margin-top: 3.5rem;
-            margin-bottom: 3rem;
-        }
-        .nav-link {
-            text-decoration: none;
-            color: #111;
-            font-size: 14px;
-            font-weight: bold;
-            border: 1px solid #dcd6cd;
-            padding: 0.6rem 1.2rem;
-            background: #fff;
-            transition: all 0.2s ease;
-        }
-        .nav-link:hover {
-            background: var(--color-secondary, #ff6b00);
-            color: #fff;
-            border-color: var(--color-secondary, #ff6b00);
-        }
-        .nav-link.disabled {
-            opacity: 0.3;
-            pointer-events: none;
-        }
-        .product-layout {
-            display: flex;
-            gap: 2rem;
-            flex-wrap: wrap;
-        }
-        .product-images {
-            flex: 1;
-            min-width: 300px;
-        }
-        .main-image-box {
-            width: 100%;
-            aspect-ratio: 1 / 1;
-            border: 1px solid #dcd6cd;
-            background: #fff;
-            margin-bottom: 1rem;
-            overflow: hidden;
-        }
-        .main-image-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .thumb-images-grid {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: nowrap;
-            overflow-x: auto;
-        }
-        .thumb-box {
-            flex: 0 0 calc(33.333% - 0.66rem);
-            aspect-ratio: 1 / 1;
-            border: 1px solid #dcd6cd;
-            background: #fff;
-            overflow: hidden;
-            cursor: pointer;
-        }
-        .thumb-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .product-info {
-            flex: 1;
-            min-width: 300px;
-        }
-        .form-control {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #dcd6cd;
-            background: #fff;
-            margin-top: 0.5rem;
-            margin-bottom: 1.25rem;
-            font-size: 14px;
-        }
-        .form-label {
-            display: block;
-            font-size: 13px;
-            color: var(--color-muted, #666);
-            font-weight: 500;
-        }
-    </style>
 </head>
 <body>
 
@@ -193,7 +96,6 @@ $main_image = isset($all_images[0]) ? $all_images[0] : '';
                         <?php echo htmlspecialchars($product->description); ?>
                     </p>
                     
-                    <!-- 폼 액션을 cart.php에서 product_added_to_cart.php로 향하게 변경 -->
                     <form action="cart.php?action=add-to-cart" method="POST">
                         <input type="hidden" name="id" value="<?php echo htmlspecialchars($product->id); ?>">
                         
